@@ -25,7 +25,7 @@ public class UpdateNotifier {
 					ModrinthVersion latestVersion = newVersions.get(0);
 
 					List<Component> textList = new ArrayList<>();
-					textList.add(Component.literal(" §2§lChunks Fade In §7has a new version!"));
+					textList.add(Component.translatable("chunksfadein.update_notifier.title"));
 
 					String versions = newVersions.size() == 1
 						? "§6v" + latestVersion.version
@@ -33,7 +33,7 @@ public class UpdateNotifier {
 							newVersions.get(newVersions.size() - 1).version,
 							latestVersion.version
 						);
-					textList.add(Component.literal(" §8↳ " + versions + "§r§7 changelog:"));
+					textList.add(Component.translatable("chunksfadein.update_notifier.changelog", versions));
 
 					String changelogs = String.join(
 						"\n", newVersions.stream().map(v -> v.changelog.replaceAll("(?m)^", "  ")).toList()
@@ -44,14 +44,14 @@ public class UpdateNotifier {
 						ClickEvent.Action.OPEN_URL,
 						latestVersion.downloadUrl
 					));
-					textList.addAll(Component.literal(" §2> Download").toFlatList(downloadLink));
+					textList.addAll(Component.translatable("chunksfadein.update_notifier.download").toFlatList(downloadLink));
 
 					Style issuesLink = Style.EMPTY.withClickEvent(new ClickEvent(
 						ClickEvent.Action.OPEN_URL,
 						"https://github.com/kerudion/chunksfadein/issues"
 					));
 
-					textList.addAll(Component.literal(" §8§nReport Chunks Fade In bugs to GitHub")
+					textList.addAll(Component.translatable("chunksfadein.update_notifier.report_bugs")
 						.toFlatList(issuesLink));
 
 					Minecraft minecraft = Minecraft.getInstance();
